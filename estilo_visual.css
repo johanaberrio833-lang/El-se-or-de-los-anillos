@@ -1,0 +1,104 @@
+/* ============================================================
+   ESTILO VISUAL · atlas ilustrado de fantasía
+   Idea: tinta verde oscura para la interfaz, pergamino para el
+   contenido, oro para lo activo y rojo rubia para la acción.
+   ============================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,700;1,400&family=Grenze+Gotisch:wght@600&family=Uncial+Antiqua&display=swap');
+
+/* ---------- 1. Colores y letras ---------- */
+:root{
+  color-scheme:dark;
+  /* interfaz */
+  --fondo:#14211f; --panel:#1a2b28f2; --panel-claro:#243a36; --linea:#e9d6a62e;
+  /* pergamino */
+  --pergamino:#ecdcb4; --pergamino-2:#f6ebce; --marco:#e6d3a3; --tinta:#1b2a27;
+  /* texto sobre fondo oscuro */
+  --texto:#efe4c6; --texto-suave:#b9b797;
+  /* acentos */
+  --oro:#e3b451; --rubia:#a2382c; --rubia-clara:#b94638; --verdin:#5f9a94;
+  /* mapa */
+  --mar-hondo:#2c6070; --mar:#4e8b8f; --mar-orilla:#8ebfb2; --rio:#5c9ea5; --rio-borde:#2c5358;
+  --camino:#f0dcae; --camino-borde:#6b4a2c;
+  /* terrenos: tono bajo y tono alto de cada paisaje */
+  --valle:#93ad55;    --valle-2:#cdbf72;
+  --bosque:#56703f;   --bosque-2:#80884a;
+  --paramo:#a39a55;   --paramo-2:#cbbd86;
+  --montana:#948c7c;  --montana-2:#b9ac95;
+  --llanura:#cda84f;  --llanura-2:#ecd389;
+  --costa:#a3b56d;    --costa-2:#ddd0a0;
+  --pantano:#65805f;  --pantano-2:#96965f;
+  --desierto:#e4dac6; --desierto-2:#f5efe2;
+  --nieve:#aebdbe;    --nieve-2:#e2e8e6;
+  /* cielos del mundo 3D: arriba y horizonte */
+  --alba:#5d86a0;  --alba-2:#e8b98a;
+  --dia:#4c8cb4;   --dia-2:#d6e2d4;
+  --ocaso:#3e5878; --ocaso-2:#e08d62;
+  --noche:#12213a; --noche-2:#33495c;
+  /* letras */
+  --titulo:'Grenze Gotisch',Georgia,serif;
+  --cuerpo:Alegreya,Georgia,serif;
+  --manuscrito:'Uncial Antiqua',Georgia,serif;
+  --radio:4px;
+}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{background:var(--fondo)}
+body{margin:0;color:var(--texto);font:17px/1.5 var(--cuerpo);background:radial-gradient(90% 60% at 80% 0,#28453f,var(--fondo) 70%) fixed}
+h1,h2,h3{margin:0;font-family:var(--titulo);font-weight:600;line-height:1.05;color:var(--pergamino);text-wrap:balance}
+h1{font-size:clamp(50px,8vw,88px);line-height:.9} h2{font-size:34px} h3{font-size:26px}
+button,input{font:inherit;color:inherit} button{cursor:pointer} a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:2px}
+.suave{color:var(--texto-suave)} .manuscrito{font-family:var(--manuscrito)}
+
+/* ---------- 3. Barra superior ---------- */
+.barra{display:flex;align-items:center;gap:18px;min-height:56px;padding:0 16px;background:linear-gradient(#14211ff5,#14211fd0);border-bottom:1px solid var(--linea)}
+.barra .marca{font:600 30px/1 var(--titulo);color:var(--pergamino);text-decoration:none;white-space:nowrap}
+.barra nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.barra nav a{flex:none;padding:9px 12px;text-decoration:none;color:var(--texto-suave);border-bottom:2px solid transparent}
+.barra nav a:hover{color:var(--texto)} .barra nav a.activo{color:var(--pergamino);border-color:var(--oro)}
+
+/* ---------- 4. Superficies ---------- */
+.panel{background:var(--panel);border:1px solid var(--linea);border-radius:var(--radio);box-shadow:0 10px 34px #0007;padding:16px 20px}
+.hoja{background:var(--pergamino);color:var(--tinta);border-radius:var(--radio);box-shadow:inset 0 0 70px #0002,0 12px 40px #0009;overflow:hidden}
+.hoja h2,.hoja h3{color:var(--tinta)} .hoja .dentro{padding:14px 18px 18px} .hoja .tipo{color:#6d4a2a;font-style:italic} .hoja img,.hoja svg.lamina{display:block;width:100%;height:auto}
+
+/* ---------- 5. Botones y controles ---------- */
+.boton{min-height:44px;padding:6px 16px;border:0;border-radius:3px;background:var(--rubia);color:#fff3da;font-weight:700}
+.boton:hover{background:var(--rubia-clara)}
+.boton.secundario{background:#24393580;border:1px solid var(--linea);color:var(--texto);font-weight:400} .boton.secundario:hover{background:#33504a}
+.opcion-menu{display:block;padding:13px 18px;text-decoration:none;background:#243a36e0;border:1px solid var(--linea);border-radius:var(--radio);transition:.18s}
+.opcion-menu b{display:block;font:600 27px/1.1 var(--titulo);color:var(--pergamino)} .opcion-menu span{color:var(--texto-suave)}
+.opcion-menu:hover{background:var(--rubia);transform:translateX(6px)} .opcion-menu:hover span{color:#fbe6cf}
+.filtros{display:flex;flex-wrap:wrap;gap:6px}
+.filtros button{min-height:44px;padding:4px 14px;border:1px solid var(--linea);border-radius:3px;background:none;color:var(--texto-suave)}
+.filtros button.activo{background:var(--pergamino);color:var(--tinta)}
+.campo{width:100%;min-height:44px;padding:6px 12px;border:1px solid var(--linea);border-radius:3px;background:#0d1817;color:var(--texto)}
+.ficha{display:inline-flex;align-items:center;min-height:34px;padding:3px 10px;border:1px solid #1b2a2744;border-radius:3px;background:var(--pergamino-2);color:var(--tinta);text-decoration:none} .ficha:hover{border-color:var(--rubia);background:#fff7e0}
+/* interruptor: <button class="capa" aria-pressed="true"><u></u>Texto</button> */
+.capa{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:5px 8px;border:0;border-radius:3px;background:none;text-align:left} .capa:hover{background:#ffffff0d}
+.capa u{flex:none;position:relative;width:34px;height:18px;border:1px solid var(--linea);border-radius:9px;background:#0005}
+.capa u::after{content:'';position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--texto-suave);transition:.15s}
+.capa[aria-pressed=true] u{background:var(--verdin)} .capa[aria-pressed=true] u::after{left:18px;background:#fff3da}
+
+/* ---------- 6. Línea de tiempo ---------- */
+.cronica{list-style:none;margin:10px 0 0;padding:0;border-left:2px solid var(--verdin)}
+.cronica li{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);gap:4px 16px;padding:7px 0 7px 18px}
+.cronica li::before{content:'';position:absolute;left:-7px;top:15px;width:10px;height:10px;background:var(--oro);transform:rotate(45deg)}
+.cronica time{font:600 21px/1.2 var(--titulo);color:var(--oro)}
+
+/* ---------- 7. Mapa ---------- */
+.mapa{position:relative;overflow:hidden;border:10px solid var(--marco);outline:1px solid var(--tinta);outline-offset:-11px;background:radial-gradient(circle at 50% 45%,var(--mar-orilla),var(--mar) 55%,var(--mar-hondo))}
+.mapa::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,transparent 50%,#1e1a0e61)}
+.rotulo-region{font:600 30px/1 var(--titulo);letter-spacing:.1em;color:#22332f;text-shadow:0 0 5px #f4e8c4,0 0 5px #f4e8c4}
+.rotulo-lugar{font:600 20px/1 var(--titulo);color:var(--tinta);text-align:center;text-shadow:0 0 2px #f6ebce,0 0 4px #f6ebce,0 0 8px #f6ebce}
+.rotulo-lugar small{display:block;font:italic 13.5px/1.2 var(--cuerpo)}
+.marcador{display:grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--tinta);border-radius:50%;background:#f3e6c4;color:var(--tinta);box-shadow:0 2px 4px #0005}
+
+/* ---------- 8. Interfaz del juego ---------- */
+.medidor{display:block;height:8px;border:1px solid #efe4c655;border-radius:2px;background:#0008;overflow:hidden} .medidor i{display:block;height:100%;background:#d9694f} .medidor.verde i{background:#8fc07a}
+.indicador{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;padding:5px 18px 5px 10px;border:1px solid var(--linea);border-radius:var(--radio);background:#14211fd9;line-height:1.2} .indicador b{display:block;color:var(--pergamino)} .indicador path{fill:var(--oro)}
+.subtitulo{padding:9px 20px;border-radius:var(--radio);background:#0f1917d9;font-size:19px;text-align:center} .subtitulo b{margin-right:10px;font:600 20px/1 var(--titulo);color:var(--oro)}
+.minimapa{width:160px;height:160px;border:3px solid var(--marco);border-radius:50%;background:var(--mar-hondo);box-shadow:0 4px 18px #000a}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
